@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body { font-family: sans-serif; text-align: center; background: #f4f4f4; padding: 20px; }
+        .product { background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        .btn { background: #248bcf; color: white; border: none; padding: 10px 20px; border-radius: 10px; cursor: pointer; font-size: 18px; width: 100%; }
+        h2 { color: #333; }
+    </style>
+</head>
+<body>
+    <div class="product">
+        <img src="https://via.placeholder.com/100" alt="Burger">
+        <h2>Max Burger</h2>
+        <p>Narxi: 45,000 so'm</p>
+        <button class="btn" onclick="order('Max Burger', 45000)">Savatga qo'shish</button>
+    </div>
+
+    <script>
+        let tg = window.Telegram.WebApp;
+        tg.expand(); // Ilovani to'liq ekranga ochadi
+
+        function order(name, price) {
+            // Telegram botga ma'lumot yuborish
+            let data = { product: name, price: price };
+            tg.sendData(JSON.stringify(data));
+        }
+    </script>
+</body>
+</html>
